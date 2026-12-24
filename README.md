@@ -7,24 +7,27 @@ The technical hurdle is learning to build the app but also create a clean UI aes
 
 ## WIP MVP plan
 
-One vertically-scrollable page. Large container sections for each game. FUTURE: Possibly expandable content body via modals, accordians, or subpages.
+
 
 Design details: [design language document](https://claude.ai/artifact/AXNftpRJ6ELrwTipfj2Gs9)
 
 ### 1. Basic page structure
 
-_To discuss_
+Simple vertically-scrollable page. Large container sections for each game. Additional settings screen for app info.
+
+FUTURE: Possibly expandable content body via modals, accordions, or subpages.
 
 #### 1.1 Containers and objects
 
-_To discuss_
+Container layout design for one game on orientation: tablet - portrait
+![image](./docs/img/container-design-tablet-portrait-2026-12-24.png)
+
 
 #### 1.2 Layouts
 
 - [ ] Tablet, landscape
-- [ ] Phone, portrait
 - [ ] Tablet, portrait
-
+- [ ] Phone, portrait
 
 #### 1.3 Navigation
 
