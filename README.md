@@ -1,4 +1,47 @@
-This is a Kotlin Multiplatform project targeting Android.
+# Kotlin Based Game Showcase
+This is a Kotlin Multiplatform project targeting Android, with aims for web in the future.
+
+The purpose of this project is allow me to learn Kotlin and Compose UI, in the context of a simple application that lists and showcases some of the games I've enjoyed.
+
+The technical hurdle is learning to build the app but also create a clean UI aesthetic using some challenging elements such as "Liquid Glass".
+
+## WIP MVP plan
+
+One vertically-scrollable page. Large container sections for each game. FUTURE: Possibly expandable content body via modals, accordians, or subpages.
+
+Design details: [design language document](https://claude.ai/artifact/AXNftpRJ6ELrwTipfj2Gs9)
+
+### 1. Basic page structure
+
+_To discuss_
+
+#### 1.1 Containers and objects
+
+_To discuss_
+
+#### 1.2 Layouts
+
+- [ ] Tablet, landscape
+- [ ] Phone, portrait
+- [ ] Tablet, portrait
+
+
+#### 1.3 Navigation
+
+- [ ] Main page
+- [ ] Skeleton Settings page
+- [ ] Nav bar
+- [ ] Flesh out settings page
+
+### 2. Liquid glass Implementation
+
+Library: [Backdrop](https://github.com/Kyant0/AndroidLiquidGlass)
+
+- [ ] Frosted glass on Game Title letters
+- [ ] Liquid glass nav bar
+- [ ] Liquid glass on Title using Custom Shaders
+
+## Project setup
 
 * [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
   It contains several subfolders:
