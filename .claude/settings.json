@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew :androidApp:assembleDebug *)",
+      "Bash(./gradlew :shared:testAndroidHostTest *)",
+      "PowerShell(.\\gradlew :androidApp:assembleDebug *)",
+      "PowerShell(.\\gradlew :shared:testAndroidHostTest *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/keystore.properties)"
+    ]
+  }
+}
