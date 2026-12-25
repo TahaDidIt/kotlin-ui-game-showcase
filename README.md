@@ -25,15 +25,16 @@ Container layout design for one game on orientation: tablet - portrait
 
 #### 1.2 Layouts
 
-- [ ] Tablet, landscape
 - [ ] Tablet, portrait
+- [ ] Tablet, landscape
 - [ ] Phone, portrait
 
 #### 1.3 Navigation
 
 - [ ] Main page
 - [ ] Skeleton Settings page
-- [ ] Nav bar
+- [ ] Simple nav bar
+- [ ] Controlled scrolling on main page
 - [ ] Flesh out settings page
 
 ### 2. Liquid glass Implementation
@@ -44,16 +45,17 @@ Library: [Backdrop](https://github.com/Kyant0/AndroidLiquidGlass)
 - [ ] Liquid glass nav bar
 - [ ] Liquid glass on Title using Custom Shaders
 
+### 3. Enrichment
+
+- [ ] App icon
+- [ ] Read game data and copy from somewhere and render dynamically
+
 ## Project setup
 
 * [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
   It contains several subfolders:
     - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
     - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-      For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-      the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-      Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-      folder is the appropriate location.
 
 ### Running the apps
 
