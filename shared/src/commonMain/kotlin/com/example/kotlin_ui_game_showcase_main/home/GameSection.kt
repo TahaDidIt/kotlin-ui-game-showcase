@@ -3,11 +3,14 @@ package com.example.kotlin_ui_game_showcase_main.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.kotlin_ui_game_showcase_main.data.Game
-import com.example.kotlin_ui_game_showcase_main.data.games
+import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
 
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
@@ -24,13 +27,27 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
               Modifier.weight(1f)
                   .fillMaxHeight()
                   .background(MaterialTheme.colorScheme.primaryFixedDim),
-      )
+      ) {
+        Text(game.title, style = MaterialTheme.typography.titleLarge, color = Color.White)
+      }
 
       // BOX 2 - BODY
       Box(
-          modifier =
-              Modifier.weight(1f).fillMaxHeight().background(MaterialTheme.colorScheme.primary),
-      )
+          modifier = Modifier.weight(1f).fillMaxHeight().background(Color.Black),
+      ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+          Text(game.body.label, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+
+          game.body.blocks.forEach { (val heading, val paragraph) ->
+            Text(
+                heading,
+                style = MaterialTheme.typography.bodyMediumEmphasized,
+                color = Color.White,
+            )
+            Text(paragraph, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+          }
+        }
+      }
     }
 
     // BOX 3 - ART 2
@@ -43,11 +60,13 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
 
     // BOX 4 - Caption
     Box(
-        modifier =
-            Modifier.weight(19f)
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.tertiary),
-    )
+        modifier = Modifier.weight(19f).fillMaxWidth().background(Color.Black),
+    ) {
+      Column(modifier = Modifier.padding(16.dp)) {
+        Text(game.caption.label, style = MaterialTheme.typography.labelMedium, color = Color.White)
+        Text(game.caption.text, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+      }
+    }
   }
 }
 
@@ -55,7 +74,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
 @Composable
 fun GameSectionPreview() {
   MaterialTheme {
-    GameSection(game = games.first(), modifier = Modifier.fillMaxSize())
+    GameSection(game = mockGamesList.first(), modifier = Modifier.fillMaxSize())
   }
 }
 

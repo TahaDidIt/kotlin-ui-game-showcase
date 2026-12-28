@@ -1,0 +1,44 @@
+[
+  {
+    "id": "nier-automata",
+    "title": "NieR: Automata",
+    "art1": "compose_multiplatform",
+    "body": {
+      "label": "Label",
+      "blocks": [
+        {
+          "heading": "First heading",
+          "paragraph": "First paragraph."
+        },
+        {
+          "heading": "Second heading",
+          "paragraph": "Second paragraph."
+        }
+      ]
+    },
+    "art2": "compose_multiplatform",
+    "caption": {
+      "label": "Caption label",
+      "text": "Supporting text."
+    }
+  },
+  {
+    "id": "game-two",
+    "title": "Game Two",
+    "art1": "compose_multiplatform",
+    "body": {
+      "label": "Second label",
+      "blocks": [
+        {
+          "heading": "Only heading",
+          "paragraph": "A longer mock paragraph, so you can see how text wraps inside the body box."
+        }
+      ]
+    },
+    "art2": "compose_multiplatform",
+    "caption": {
+      "label": "Second caption",
+      "text": "More supporting text."
+    }
+  }
+]

@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.kotlin_ui_game_showcase_main.data.Game
-import com.example.kotlin_ui_game_showcase_main.data.games
+import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
 
 @Composable
 fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
@@ -17,6 +17,6 @@ fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
 @Composable
 fun HomeScreenPreview() {
   MaterialTheme {
-    HomeScreen(games = games, modifier = Modifier.fillMaxSize())
+    HomeScreen(games = mockGamesList, modifier = Modifier.fillMaxSize())
   }
 }
