@@ -1,13 +1,14 @@
 # Kotlin Based Game Showcase
+
 This is a Kotlin Multiplatform project targeting Android, with aims for web in the future.
 
-The purpose of this project is allow me to learn Kotlin and Compose UI, in the context of a simple application that lists and showcases some of the games I've enjoyed.
+The purpose of this project is allow me to learn Kotlin and Compose UI, in the context of a simple application that
+lists and showcases some of the games I've enjoyed.
 
-The technical hurdle is learning to build the app but also create a clean UI aesthetic using some challenging elements such as "Liquid Glass".
+The technical hurdle is learning to build the app but also create a clean UI aesthetic using some challenging elements
+such as "Liquid Glass".
 
 ## WIP MVP plan
-
-
 
 Design details: [design language document](https://claude.ai/artifact/AXNftpRJ6ELrwTipfj2Gs9)
 
@@ -21,7 +22,6 @@ FUTURE: Possibly expandable content body via modals, accordions, or subpages.
 
 Container layout design for one game on orientation: tablet - portrait
 ![image](./docs/img/container-design-tablet-portrait-2026-12-24.png)
-
 
 #### 1.2 Layouts
 
@@ -49,6 +49,9 @@ Library: [Backdrop](https://github.com/Kyant0/AndroidLiquidGlass)
 
 - [ ] App icon
 - [ ] Read game data and copy from somewhere and render dynamically
+- [ ] Bonus: Audio Design
+    - [ ] Background OST
+    - [ ] Audio simulation: Another page is like a being in a neighbouring room, muffled and reverb sound
 
 ## Project setup
 

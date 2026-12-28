@@ -1,27 +1,30 @@
 package com.example.kotlin_ui_game_showcase_main
 
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.loadGames
 import com.example.kotlin_ui_game_showcase_main.home.HomeScreen
+import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
 
 @Composable
 @Preview
 fun App() {
-  MaterialTheme {
+  AppTheme {
     var games by remember { mutableStateOf<List<Game>>(emptyList()) }
 
     LaunchedEffect(Unit) {
       games = loadGames()
     }
 
-    if (games.isNotEmpty()) {
-      HomeScreen(games = games, modifier = Modifier.fillMaxSize().safeDrawingPadding())
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+      if (games.isNotEmpty()) {
+        HomeScreen(games = games, modifier = Modifier.fillMaxSize())
+      }
     }
   }
 }

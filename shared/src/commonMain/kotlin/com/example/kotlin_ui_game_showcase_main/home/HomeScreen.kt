@@ -1,22 +1,47 @@
 package com.example.kotlin_ui_game_showcase_main.home
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
+import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
+import com.example.kotlin_ui_game_showcase_main.ui.dottedBackground
+import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
+
+private const val GAME_MARGIN = 75
+private const val GAME_SHADOW_ELEVATION = 12
+private const val GAME_SHADOW_CORNER_RADIUS = 50
 
 @Composable
 fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
-  GameSection(game = games.first(), modifier = modifier)
+  // Home-screen global wrapper
+  Box(
+      modifier =
+          modifier.dottedBackground(MaterialTheme.colorScheme.outlineVariant).safeDrawingPadding(),
+  ) {
+    GameSection(
+        game = games.first(),
+        modifier =
+            Modifier.fillMaxSize()
+                .padding(GAME_MARGIN.dp)
+                .shadow(GAME_SHADOW_ELEVATION.dp, RoundedCornerShape(GAME_SHADOW_CORNER_RADIUS.dp)),
+    )
+  }
 }
 
-@Preview(widthDp = 800, heightDp = 1200)
+@MiPad8Preview
 @Composable
 fun HomeScreenPreview() {
-  MaterialTheme {
+  AppTheme {
     HomeScreen(games = mockGamesList, modifier = Modifier.fillMaxSize())
   }
 }

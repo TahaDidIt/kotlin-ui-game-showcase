@@ -11,6 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
+import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
 
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
@@ -70,7 +71,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
   }
 }
 
-@Preview(widthDp = 800, heightDp = 1200)
+@MiPad8Preview
 @Composable
 fun GameSectionPreview() {
   MaterialTheme {
