@@ -1,16 +1,24 @@
 package com.example.kotlin_ui_game_showcase_main.data
 
 import kotlin_ui_game_showcase_main.shared.generated.resources.Res
-import kotlin_ui_game_showcase_main.shared.generated.resources.compose_multiplatform
+import kotlin_ui_game_showcase_main.shared.generated.resources.art_nier_1
+import kotlin_ui_game_showcase_main.shared.generated.resources.art_nier_2
 
 val mockGamesList =
     listOf(
         Game(
-            id = "preview",
-            title = "Preview Game",
-            art1 = Res.drawable.compose_multiplatform,
-            body = GameBody("Label", listOf(TextBlock("Heading", "Paragraph."))),
-            art2 = Res.drawable.compose_multiplatform,
+            id = "nier-automata",
+            title = "NieR: Automata",
+            art1 = Res.drawable.art_nier_1,
+            body =
+                GameBody(
+                    "Label",
+                    listOf(
+                        TextBlock("First heading", "First paragraph."),
+                        TextBlock("Second heading", "Second paragraph."),
+                    ),
+                ),
+            art2 = Res.drawable.art_nier_2,
             caption = GameCaption("Caption label", "Supporting text."),
         ),
     )

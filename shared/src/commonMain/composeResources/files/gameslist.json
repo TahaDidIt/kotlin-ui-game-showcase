@@ -2,7 +2,7 @@
   {
     "id": "nier-automata",
     "title": "NieR: Automata",
-    "art1": "compose_multiplatform",
+    "art1": "art_nier_1",
     "body": {
       "label": "Label",
       "blocks": [
@@ -16,7 +16,7 @@
         }
       ]
     },
-    "art2": "compose_multiplatform",
+    "art2": "art_nier_2",
     "caption": {
       "label": "Caption label",
       "text": "Supporting text."

@@ -1,5 +1,6 @@
 package com.example.kotlin_ui_game_showcase_main.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -7,11 +8,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
@@ -29,6 +31,12 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                   .fillMaxHeight()
                   .background(MaterialTheme.colorScheme.primaryFixedDim),
       ) {
+        Image(
+            painter = painterResource(game.art1),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
         Text(game.title, style = MaterialTheme.typography.titleLarge, color = Color.White)
       }
 
@@ -57,7 +65,14 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
             Modifier.weight(31f)
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.tertiaryFixedDim),
-    )
+    ) {
+      Image(
+          painter = painterResource(game.art2),
+          contentDescription = null,
+          contentScale = ContentScale.Crop,
+          modifier = Modifier.fillMaxSize(),
+      )
+    }
 
     // BOX 4 - Caption
     Box(
