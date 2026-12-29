@@ -18,8 +18,8 @@ import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
 import com.example.kotlin_ui_game_showcase_main.ui.dottedBackground
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
 
-private const val GAME_MARGIN = 75
-private const val GAME_ASPECT_RATIO = 3f/4f
+private const val GAME_MARGIN = 50
+private const val GAME_ASPECT_RATIO = 4f/5f
 private const val GAME_SHADOW_ELEVATION = 12
 private const val GAME_SHADOW_CORNER_RADIUS = 32
 

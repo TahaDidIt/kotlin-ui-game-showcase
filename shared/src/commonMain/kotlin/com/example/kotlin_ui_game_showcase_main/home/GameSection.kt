@@ -3,17 +3,33 @@ package com.example.kotlin_ui_game_showcase_main.home
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
+import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
+import kotlin_ui_game_showcase_main.shared.generated.resources.Res
+import kotlin_ui_game_showcase_main.shared.generated.resources.benguiat_book_regular
+import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+
+// Changeover point for title length
+private val TITLE_WRAP_SIZE = 28.sp
 
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
@@ -24,7 +40,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
     Row(
         modifier = Modifier.weight(50f).fillMaxWidth(),
     ) {
-      // BOX 1 - ART 1
+      // * BOX 1 - ART 1
       Box(
           modifier =
               Modifier.weight(1f)
@@ -37,10 +53,47 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
-        Text(game.title, style = MaterialTheme.typography.titleLarge, color = Color.White)
+        // * TITLE
+        val measurer = rememberTextMeasurer()
+
+        BoxWithConstraints(
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 20.dp).fillMaxWidth(0.85f),
+        ) {
+          val titleStyle =
+              TextStyle(
+                  fontFamily = FontFamily(Font(Res.font.benguiat_book_regular)),
+                  lineHeight = 1.2.em,
+              )
+          // Custom Title size solution - switch to 2 lines at a given threshold
+          val needed =
+              measurer
+                  .measure(
+                      text = game.title,
+                      style = titleStyle.copy(fontSize = TITLE_WRAP_SIZE),
+                      softWrap = false,
+                  )
+                  .size
+                  .width
+          val fitsOneLine = needed <= constraints.maxWidth
+
+          Text(
+              game.title,
+              style = titleStyle,
+              color = Color.White,
+              maxLines = if (fitsOneLine) 1 else 2,
+              overflow = TextOverflow.Ellipsis,
+              textAlign = TextAlign.Center,
+              autoSize =
+                  TextAutoSize.StepBased(
+                      minFontSize = 18.sp,
+                      maxFontSize = if (fitsOneLine) 64.sp else TITLE_WRAP_SIZE,
+                  ),
+              modifier = Modifier.fillMaxWidth(),
+          )
+        }
       }
 
-      // BOX 2 - BODY
+      // * BOX 2 - BODY
       Box(
           modifier = Modifier.weight(1f).fillMaxHeight().background(Color.Black),
       ) {
@@ -59,7 +112,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
       }
     }
 
-    // BOX 3 - ART 2
+    // * BOX 3 - ART 2
     Box(
         modifier =
             Modifier.weight(31f)
@@ -74,7 +127,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
       )
     }
 
-    // BOX 4 - Caption
+    // * BOX 4 - CAPTION
     Box(
         modifier = Modifier.weight(19f).fillMaxWidth().background(Color.Black),
     ) {
@@ -89,8 +142,8 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
 @MiPad8Preview
 @Composable
 fun GameSectionPreview() {
-  MaterialTheme {
-    GameSection(game = mockGamesList.first(), modifier = Modifier.fillMaxSize())
+  AppTheme {
+    HomeScreen(games = mockGamesList, modifier = Modifier.fillMaxSize())
   }
 }
 

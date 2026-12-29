@@ -8,7 +8,10 @@ val mockGamesList =
     listOf(
         Game(
             id = "nier-automata",
-            title = "NieR: Automata",
+            // * Experiment with different title lengths
+            title = "NieR:Automata",
+            //            title = "SEKIRO",
+            //            title = "The Legend of Zelda: Breath of the Wild",
             art1 = Res.drawable.art_nier_1,
             body =
                 GameBody(
