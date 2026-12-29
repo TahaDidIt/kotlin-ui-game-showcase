@@ -34,7 +34,9 @@ import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 
 // Changeover point for title length
-private val TITLE_WRAP_SIZE = 28.sp
+private val TITLE_WRAP_SIZE = 32.sp
+// Max size for font when long enough for 2 lines (lower than if on one line)
+private val TITLE_TWO_LINE_MAX_SIZE = 40.sp
 
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
@@ -75,7 +77,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
               )
           /*
            Custom Title size solution - switch to 2 line titles at a given threshold
-           Creates title and measures its space, then checks whether that goes over constraints
+           Create title → measure width → check whether that goes over constraints
           */
           val needed =
               measurer
@@ -87,6 +89,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                   .size
                   .width
           val fitsOneLine = needed <= constraints.maxWidth
+
           Text(
               game.title,
               style = titleStyle,
@@ -97,7 +100,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
               autoSize =
                   TextAutoSize.StepBased(
                       minFontSize = 18.sp,
-                      maxFontSize = if (fitsOneLine) 64.sp else TITLE_WRAP_SIZE,
+                      maxFontSize = if (fitsOneLine) 64.sp else TITLE_TWO_LINE_MAX_SIZE,
                   ),
               modifier = Modifier.fillMaxWidth(),
           )

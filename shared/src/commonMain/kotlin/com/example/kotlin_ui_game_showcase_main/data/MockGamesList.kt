@@ -13,6 +13,7 @@ val mockGamesList =
             title = "NieR:Automata",
             //            title = "SEKIRO",
             //            title = "The Legend of Zelda: Breath of the Wild",
+            //            title = "The Legend of Zelda",
             assets =
                 GameAssets(
                     titleFont = Res.font.benguiat_book_regular,
