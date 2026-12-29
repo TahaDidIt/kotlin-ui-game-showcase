@@ -2,7 +2,14 @@ package com.example.kotlin_ui_game_showcase_main.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,8 +30,6 @@ import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
 import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
-import kotlin_ui_game_showcase_main.shared.generated.resources.Res
-import kotlin_ui_game_showcase_main.shared.generated.resources.benguiat_book_regular
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 
@@ -33,14 +38,16 @@ private val TITLE_WRAP_SIZE = 28.sp
 
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
-  // Container for a single game showcase. Stacks children top to bottom
+  // * Container for a single game showcase. Stacks children top to bottom
   Column(modifier = modifier) {
 
     // Top half containing box 1 and 2
     Row(
         modifier = Modifier.weight(50f).fillMaxWidth(),
     ) {
-      // * BOX 1 - ART 1
+      /*
+       * BOX 1 - ART 1
+       */
       Box(
           modifier =
               Modifier.weight(1f)
@@ -48,23 +55,28 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                   .background(MaterialTheme.colorScheme.primaryFixedDim),
       ) {
         Image(
-            painter = painterResource(game.art1),
+            painter = painterResource(game.assets.art1),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
-        // * TITLE
-        val measurer = rememberTextMeasurer()
 
+        /*
+         * TITLE
+         */
+        val measurer = rememberTextMeasurer()
         BoxWithConstraints(
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 20.dp).fillMaxWidth(0.85f),
         ) {
           val titleStyle =
               TextStyle(
-                  fontFamily = FontFamily(Font(Res.font.benguiat_book_regular)),
+                  fontFamily = game.assets.titleFont?.let { FontFamily(Font(it)) },
                   lineHeight = 1.2.em,
               )
-          // Custom Title size solution - switch to 2 lines at a given threshold
+          /*
+           Custom Title size solution - switch to 2 line titles at a given threshold
+           Creates title and measures its space, then checks whether that goes over constraints
+          */
           val needed =
               measurer
                   .measure(
@@ -75,7 +87,6 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                   .size
                   .width
           val fitsOneLine = needed <= constraints.maxWidth
-
           Text(
               game.title,
               style = titleStyle,
@@ -93,12 +104,18 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
         }
       }
 
-      // * BOX 2 - BODY
+      /*
+       * BOX 2 - BODY
+       */
       Box(
           modifier = Modifier.weight(1f).fillMaxHeight().background(Color.Black),
       ) {
         Column(modifier = Modifier.padding(16.dp)) {
-          Text(game.body.label, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+          Text(
+              game.body.label,
+              style = MaterialTheme.typography.bodyLarge,
+              color = Color.White,
+          )
 
           game.body.blocks.forEach { (val heading, val paragraph) ->
             Text(
@@ -106,13 +123,19 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.bodyMediumEmphasized,
                 color = Color.White,
             )
-            Text(paragraph, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+            Text(
+                paragraph,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White,
+            )
           }
         }
       }
     }
 
-    // * BOX 3 - ART 2
+    /*
+     * BOX 3 - ART 2
+     */
     Box(
         modifier =
             Modifier.weight(31f)
@@ -120,20 +143,30 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                 .background(MaterialTheme.colorScheme.tertiaryFixedDim),
     ) {
       Image(
-          painter = painterResource(game.art2),
+          painter = painterResource(game.assets.art2),
           contentDescription = null,
           contentScale = ContentScale.Crop,
           modifier = Modifier.fillMaxSize(),
       )
     }
 
-    // * BOX 4 - CAPTION
+    /*
+     * BOX 4 - CAPTION
+     */
     Box(
         modifier = Modifier.weight(19f).fillMaxWidth().background(Color.Black),
     ) {
       Column(modifier = Modifier.padding(16.dp)) {
-        Text(game.caption.label, style = MaterialTheme.typography.labelMedium, color = Color.White)
-        Text(game.caption.text, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+        Text(
+            game.caption.label,
+            style = MaterialTheme.typography.labelMedium,
+            color = Color.White,
+        )
+        Text(
+            game.caption.text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White,
+        )
       }
     }
   }

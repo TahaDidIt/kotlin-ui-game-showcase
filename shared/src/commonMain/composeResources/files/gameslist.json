@@ -2,7 +2,11 @@
   {
     "id": "nier-automata",
     "title": "NieR:Automata",
-    "art1": "art_nier_1",
+    "assets": {
+      "titleFont": "benguiat_book_regular",
+      "art1": "art_nier_1",
+      "art2": "art_nier_2"
+    },
     "body": {
       "label": "Label",
       "blocks": [
@@ -16,7 +20,6 @@
         }
       ]
     },
-    "art2": "art_nier_2",
     "caption": {
       "label": "Caption label",
       "text": "Supporting text."
@@ -25,7 +28,10 @@
   {
     "id": "game-two",
     "title": "Game Two",
-    "art1": "compose_multiplatform",
+    "assets": {
+      "art1": "compose_multiplatform",
+      "art2": "compose_multiplatform"
+    },
     "body": {
       "label": "Second label",
       "blocks": [
@@ -35,7 +41,6 @@
         }
       ]
     },
-    "art2": "compose_multiplatform",
     "caption": {
       "label": "Second caption",
       "text": "More supporting text."
