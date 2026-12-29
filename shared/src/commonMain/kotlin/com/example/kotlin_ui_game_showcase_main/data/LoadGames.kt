@@ -5,7 +5,7 @@ import kotlinx.serialization.json.Json
 
 /*
  * Parse and load games from the JSON games list file
- * First serialises them into the GameJson object and then maps to the Game object
+ * First serialises them into the GameJson object and then maps to the core Game object
  */
 suspend fun loadGames(): List<Game> {
   val bytes = Res.readBytes("files/gameslist.json")
