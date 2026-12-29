@@ -1,6 +1,7 @@
 package com.example.kotlin_ui_game_showcase_main.home
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -18,8 +19,9 @@ import com.example.kotlin_ui_game_showcase_main.ui.dottedBackground
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
 
 private const val GAME_MARGIN = 75
+private const val GAME_ASPECT_RATIO = 3f/4f
 private const val GAME_SHADOW_ELEVATION = 12
-private const val GAME_SHADOW_CORNER_RADIUS = 50
+private const val GAME_SHADOW_CORNER_RADIUS = 32
 
 @Composable
 fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
@@ -33,6 +35,7 @@ fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
         modifier =
             Modifier.fillMaxSize()
                 .padding(GAME_MARGIN.dp)
+                .aspectRatio(GAME_ASPECT_RATIO)
                 .shadow(GAME_SHADOW_ELEVATION.dp, RoundedCornerShape(GAME_SHADOW_CORNER_RADIUS.dp)),
     )
   }
