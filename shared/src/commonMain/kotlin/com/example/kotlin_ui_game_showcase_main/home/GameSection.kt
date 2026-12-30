@@ -189,14 +189,16 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
   }
 }
 
+// Preview game with home screen background and padding etc.
 @MiPad8Preview
 @Composable
-fun GameSectionPreview() {
+fun GameOnHomePreview() {
   AppTheme {
     HomeScreen(games = mockGamesList, modifier = Modifier.fillMaxSize())
   }
 }
 
+// Preview for comparing font sizes during text formatting
 @Preview(showBackground = true)
 @Composable
 fun SizePreview() {
