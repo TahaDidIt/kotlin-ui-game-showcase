@@ -20,8 +20,28 @@
     }
   },
   {
-    "id": "game-two",
-    "title": "Game Two",
+    "id": "sekiro",
+    "title": "SEKIRO",
+    "assets": {
+      "titleFont": "athelas_bold",
+      "art1": "art_sekiro_1",
+      "art2": "art_sekiro_2"
+    },
+    "body": {
+      "heading": "Lorem ipsum dolor sit amet",
+      "paragraphs": [
+        "Donec fermentum massa nibh, quis varius purus pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Donec nec lorem consectetur, laoreet lectus non, sagittis nibh. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Proin orci tortor, semper non diam ac, facilisis pretium lectus. Aliquam tristique magna in felis lacinia tristique. Suspendisse potenti. Nunc ut ex non ex viverra suscipit. Ut mattis feugiat massa, at posuere nisl congue a. Fusce lobortis dapibus lectus ut tempor."
+      ]
+    },
+    "caption": {
+      "heading": "In imperdiet lacus commodo nulla feugiat tincidunt",
+      "text": "Fusce luctus erat at neque sollicitudin, nec mattis orci ullamcorper. Nulla augue quam, egestas nec elit sit amet, tincidunt iaculis dui. Fusce eu finibus velit."
+    }
+  },
+  {
+    "id": "game-three",
+    "title": "Game Three",
     "assets": {
       "art1": "compose_multiplatform",
       "art2": "compose_multiplatform"
