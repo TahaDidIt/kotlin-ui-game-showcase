@@ -2,6 +2,7 @@ package com.example.kotlin_ui_game_showcase_main.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
 import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
+import com.example.kotlin_ui_game_showcase_main.ui.gameBody
 import com.example.kotlin_ui_game_showcase_main.ui.gameHeading
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
 import org.jetbrains.compose.resources.Font
@@ -128,23 +130,19 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
       Box(
           modifier = Modifier.weight(1f).fillMaxHeight().background(Color.Black),
       ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
           Text(
-              game.body.label,
+              game.body.heading,
               style = MaterialTheme.typography.gameHeading,
-              color = Color.White,
           )
 
-          game.body.blocks.forEach { (val heading, val paragraph) ->
-            Text(
-                heading,
-                style = MaterialTheme.typography.bodyMediumEmphasized,
-                color = Color.White,
-            )
+          for (paragraph in game.body.blocks) {
             Text(
                 paragraph,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                style = MaterialTheme.typography.gameBody,
             )
           }
         }
@@ -174,16 +172,17 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
     Box(
         modifier = Modifier.weight(19f).fillMaxWidth().background(Color.Black),
     ) {
-      Column(modifier = Modifier.padding(16.dp)) {
+      Column(
+          modifier = Modifier.padding(20.dp),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
         Text(
-            game.caption.label,
-            style = MaterialTheme.typography.labelMedium,
-            color = Color.White,
+            game.caption.heading,
+            style = MaterialTheme.typography.gameHeading,
         )
         Text(
             game.caption.text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
+            style = MaterialTheme.typography.gameBody,
         )
       }
     }
@@ -201,9 +200,9 @@ fun GameSectionPreview() {
 @Preview(showBackground = true)
 @Composable
 fun SizePreview() {
-    Column {
-        listOf(12, 16, 24, 32).forEach { size ->
-            Text("$size sp: The quick brown fox", fontSize = size.sp)
-        }
+  Column {
+    listOf(12, 16, 24, 32).forEach { size ->
+      Text("$size sp: The quick brown fox", fontSize = size.sp)
     }
+  }
 }

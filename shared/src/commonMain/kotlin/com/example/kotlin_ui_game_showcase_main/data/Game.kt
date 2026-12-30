@@ -22,19 +22,13 @@ data class GameAssets(
 /** Box 2: a small label, then heading and paragraph pairs. */
 @Serializable
 data class GameBody(
-    val label: String,
-    val blocks: List<TextBlock>,
-)
-
-@Serializable
-data class TextBlock(
     val heading: String,
-    val paragraph: String,
+    val blocks: List<String>,
 )
 
 /** Box 3.2: a label and supporting text. */
 @Serializable
 data class GameCaption(
-    val label: String,
+    val heading: String,
     val text: String,
 )

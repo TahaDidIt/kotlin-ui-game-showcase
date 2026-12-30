@@ -8,20 +8,14 @@
       "art2": "art_nier_2"
     },
     "body": {
-      "label": "Lorem ipsum dolor sit amet",
+      "heading": "Lorem ipsum dolor sit amet",
       "blocks": [
-        {
-          "heading": "consectetur adipiscing elit",
-          "paragraph": "Donec fermentum massa nibh, quis varius purus pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Donec nec lorem consectetur, laoreet lectus non, sagittis nibh. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
-        {
-          "heading": "Nullam tristique dictum enim, in laoreet est",
-          "paragraph": "Proin orci tortor, semper non diam ac, facilisis pretium lectus. Aliquam tristique magna in felis lacinia tristique. Suspendisse potenti. Nunc ut ex non ex viverra suscipit. Ut mattis feugiat massa, at posuere nisl congue a. Fusce lobortis dapibus lectus ut tempor."
-        }
+        "Donec fermentum massa nibh, quis varius purus pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Donec nec lorem consectetur, laoreet lectus non, sagittis nibh. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Proin orci tortor, semper non diam ac, facilisis pretium lectus. Aliquam tristique magna in felis lacinia tristique. Suspendisse potenti. Nunc ut ex non ex viverra suscipit. Ut mattis feugiat massa, at posuere nisl congue a. Fusce lobortis dapibus lectus ut tempor."
       ]
     },
     "caption": {
-      "label": "In imperdiet lacus commodo nulla feugiat tincidunt",
+      "heading": "In imperdiet lacus commodo nulla feugiat tincidunt",
       "text": "Fusce luctus erat at neque sollicitudin, nec mattis orci ullamcorper. Nulla augue quam, egestas nec elit sit amet, tincidunt iaculis dui. Fusce eu finibus velit."
     }
   },
@@ -33,16 +27,13 @@
       "art2": "compose_multiplatform"
     },
     "body": {
-      "label": "Second label",
+      "heading": "Second label",
       "blocks": [
-        {
-          "heading": "Only heading",
-          "paragraph": "A longer mock paragraph, so you can see how text wraps inside the body box."
-        }
+        "A longer mock paragraph, so you can see how text wraps inside the body box."
       ]
     },
     "caption": {
-      "label": "Second caption",
+      "heading": "Second caption",
       "text": "More supporting text."
     }
   }

@@ -24,14 +24,8 @@ val mockGamesList =
                 GameBody(
                     "Lorem ipsum dolor sit amet",
                     listOf(
-                        TextBlock(
-                            "consectetur adipiscing elit",
-                            "Donec fermentum massa nibh, quis varius purus pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Donec nec lorem consectetur, laoreet lectus non, sagittis nibh. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-                        ),
-                        TextBlock(
-                            "Nullam tristique dictum enim, in laoreet est",
-                            "Proin orci tortor, semper non diam ac, facilisis pretium lectus. Aliquam tristique magna in felis lacinia tristique. Suspendisse potenti. Nunc ut ex non ex viverra suscipit. Ut mattis feugiat massa, at posuere nisl congue a. Fusce lobortis dapibus lectus ut tempor.",
-                        ),
+                        "Donec fermentum massa nibh, quis varius purus pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Donec nec lorem consectetur, laoreet lectus non, sagittis nibh. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+                        "Proin orci tortor, semper non diam ac, facilisis pretium lectus. Aliquam tristique magna in felis lacinia tristique. Suspendisse potenti. Nunc ut ex non ex viverra suscipit. Ut mattis feugiat massa, at posuere nisl congue a. Fusce lobortis dapibus lectus ut tempor.",
                     ),
                 ),
             caption =
