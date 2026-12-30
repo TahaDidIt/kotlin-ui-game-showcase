@@ -23,12 +23,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.example.kotlin_ui_game_showcase_main.data.Game
 import com.example.kotlin_ui_game_showcase_main.data.mockGamesList
 import com.example.kotlin_ui_game_showcase_main.ui.AppTheme
+import com.example.kotlin_ui_game_showcase_main.ui.gameHeading
 import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
@@ -38,9 +40,22 @@ private val TITLE_WRAP_SIZE = 32.sp
 // Max size for font when long enough for 2 lines (lower than if on one line)
 private val TITLE_TWO_LINE_MAX_SIZE = 40.sp
 
+/*
+ * Container for a single game showcase. Stacks children top to bottom
+ * Container layout based on the boxes layout (see README) and 3 fundamental building blocks
+ *
+ * Column                     the whole section
+ * ├─ Row                     top part
+ * │  ├─ Box                  art 1
+ * │  │  └─ Text              title, layered on the art
+ * │  └─ Box                  body text
+ * ├─ Box                     art 2
+ * └─ Box                     caption
+ *
+ *
+ */
 @Composable
 fun GameSection(game: Game, modifier: Modifier = Modifier) {
-  // * Container for a single game showcase. Stacks children top to bottom
   Column(modifier = modifier) {
 
     // Top half containing box 1 and 2
@@ -113,10 +128,10 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
       Box(
           modifier = Modifier.weight(1f).fillMaxHeight().background(Color.Black),
       ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
           Text(
               game.body.label,
-              style = MaterialTheme.typography.bodyLarge,
+              style = MaterialTheme.typography.gameHeading,
               color = Color.White,
           )
 
@@ -183,16 +198,12 @@ fun GameSectionPreview() {
   }
 }
 
-/*
- * Container layout based on the boxes layout and 3 fundamental building blocks
- *
- * Column                     the whole section
- * ├─ Row                     top part
- * │  ├─ Box                  art 1
- * │  │  └─ Text              title, layered on the art
- * │  └─ Box                  body text
- * ├─ Box                     art 2
- * └─ Box                     caption
- *
- *
- */
+@Preview(showBackground = true)
+@Composable
+fun SizePreview() {
+    Column {
+        listOf(12, 16, 24, 32).forEach { size ->
+            Text("$size sp: The quick brown fox", fontSize = size.sp)
+        }
+    }
+}
