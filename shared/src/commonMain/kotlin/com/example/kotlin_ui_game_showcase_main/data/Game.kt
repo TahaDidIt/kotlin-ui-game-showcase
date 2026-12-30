@@ -19,11 +19,11 @@ data class GameAssets(
     val art2: DrawableResource,
 )
 
-/** Box 2: a small label, then heading and paragraph pairs. */
+/** Box 2: A heading, and then an array of paragraphs. */
 @Serializable
 data class GameBody(
     val heading: String,
-    val blocks: List<String>,
+    val paragraphs: List<String>,
 )
 
 /** Box 3.2: a label and supporting text. */

@@ -139,7 +139,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
               style = MaterialTheme.typography.gameHeading,
           )
 
-          for (paragraph in game.body.blocks) {
+          for (paragraph in game.body.paragraphs) {
             Text(
                 paragraph,
                 style = MaterialTheme.typography.gameBody,
