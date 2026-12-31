@@ -38,9 +38,10 @@ import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 
 // Changeover point for title length
-private val TITLE_WRAP_SIZE = 32.sp
-// Max size for font when long enough for 2 lines (lower than if on one line)
-private val TITLE_TWO_LINE_MAX_SIZE = 40.sp
+private val TITLE_WRAP_SIZE = 36.sp
+
+private val TITLE_MIN_SIZE = 24.sp
+private val TITLE_MAX_SIZE = 64.sp
 
 /*
  * Container for a single game showcase. Stacks children top to bottom
@@ -90,7 +91,7 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
           val titleStyle =
               TextStyle(
                   fontFamily = game.assets.titleFont?.let { FontFamily(Font(it)) },
-                  lineHeight = 1.2.em,
+                  lineHeight = 1.1.em,
               )
           /*
            Custom Title size solution - switch to 2 line titles at a given threshold
@@ -105,19 +106,20 @@ fun GameSection(game: Game, modifier: Modifier = Modifier) {
                   )
                   .size
                   .width
-          val fitsOneLine = needed <= constraints.maxWidth
+          // Allows manually indicating a more graceful line break
+          val needsTwoLines = '\n' in game.title || (needed >= constraints.maxWidth)
 
           Text(
               game.title,
               style = titleStyle,
               color = Color.White,
-              maxLines = if (fitsOneLine) 1 else 2,
+              maxLines = if (needsTwoLines) 2 else 1,
               overflow = TextOverflow.Ellipsis,
               textAlign = TextAlign.Center,
               autoSize =
                   TextAutoSize.StepBased(
-                      minFontSize = 18.sp,
-                      maxFontSize = if (fitsOneLine) 64.sp else TITLE_TWO_LINE_MAX_SIZE,
+                      minFontSize = TITLE_MIN_SIZE,
+                      maxFontSize = TITLE_MAX_SIZE,
                   ),
               modifier = Modifier.fillMaxWidth(),
           )
@@ -208,3 +210,19 @@ fun SizePreview() {
     }
   }
 }
+
+/* ! DEBUG CODE - Display live rendered size values for titles
+Place all within Title's box with constraints, and onTextLayout as prop within title's Text()
+FYI Nier font is big, renders at approx 40.5 sp, FF7 renders at 50 even thought it's longer
+
+var info by remember { mutableStateOf("") }
+val density = LocalDensity.current
+
+onTextLayout = { result ->
+   val size = result.layoutInput.style.fontSize
+   val height = with(density) { result.size.height.toDp() }
+   info = "$size, ${result.lineCount} line(s), $height tall"
+},
+
+Text(info, color = Color.Yellow)
+*/

@@ -1,7 +1,7 @@
 [
   {
     "id": "nier-automata",
-    "title": "NieR:Automata",
+    "title": "NieR:\nAutomata",
     "assets": {
       "titleFont": "benguiat_book_regular",
       "art1": "art_nier_1",
@@ -40,8 +40,28 @@
     }
   },
   {
-    "id": "game-three",
-    "title": "Game Three",
+    "id": "ff7-rebirth",
+    "title": "FINAL FANTASY VII:\nREBIRTH",
+    "assets": {
+      "titleFont": "runic_mt_std_condensed",
+      "art1": "art_ff7_1",
+      "art2": "art_ff7_2"
+    },
+    "body": {
+      "heading": "Lorem ipsum dolor sit amet",
+      "paragraphs": [
+        "Donec fermentum massa nibh, quis varius purus pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Donec nec lorem consectetur, laoreet lectus non, sagittis nibh. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Proin orci tortor, semper non diam ac, facilisis pretium lectus. Aliquam tristique magna in felis lacinia tristique. Suspendisse potenti. Nunc ut ex non ex viverra suscipit. Ut mattis feugiat massa, at posuere nisl congue a. Fusce lobortis dapibus lectus ut tempor."
+      ]
+    },
+    "caption": {
+      "heading": "In imperdiet lacus commodo nulla feugiat tincidunt",
+      "text": "Fusce luctus erat at neque sollicitudin, nec mattis orci ullamcorper. Nulla augue quam, egestas nec elit sit amet, tincidunt iaculis dui. Fusce eu finibus velit."
+    }
+  },
+  {
+    "id": "game-x",
+    "title": "Game X",
     "assets": {
       "art1": "compose_multiplatform",
       "art2": "compose_multiplatform"

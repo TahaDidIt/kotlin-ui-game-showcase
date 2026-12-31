@@ -14,7 +14,7 @@ val mockGamesList =
         Game(
             id = "nier-automata",
             // * Experiment with different title lengths
-            title = "NieR:Automata",
+            title = "NieR:\nAutomata",
             //            title = "SEKIRO",
             //            title = "The Legend of Zelda: Breath of the Wild",
             //            title = "The Legend of Zelda",
@@ -45,7 +45,7 @@ val mockGamesList =
                 GameAssets(
                     titleFont = Res.font.athelas_bold,
                     art1 = Res.drawable.art_sekiro_1,
-                    art2 = Res.drawable.art_sekiro_2,
+                    art2 = Res.drawable.art_sekiro_3,
                 ),
             body =
                 GameBody(
