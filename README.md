@@ -1,14 +1,14 @@
 # Kotlin Based Game Showcase
 
-This is a Kotlin Multiplatform project targeting Android, with aims for web in the future.
+This is a Kotlin Multiplatform project targeting Android, with hopes for web in the future.
 
 The purpose of this project is allow me to learn Kotlin and Compose UI, in the context of a simple application that
-lists and showcases some of the games I've enjoyed.
+lists and showcases some of the games I've found meaningful.
 
-The technical hurdle is learning to build the app but also create a clean UI aesthetic using some challenging elements
-such as "Liquid Glass".
+The technical hurdle is learning to build the app from scratch but also creating a clean UI aesthetic using some
+challenging elements such as "Liquid Glass".
 
-## WIP MVP plan
+## Features plan
 
 Design details: [design language document](https://claude.ai/artifact/AXNftpRJ6ELrwTipfj2Gs9)
 
@@ -20,38 +20,51 @@ FUTURE: Possibly expandable content body via modals, accordions, or subpages.
 
 #### 1.1 Containers and objects
 
+- [X] Read game data and copy from somewhere and render dynamically
+- [X] Game art and text styling
+
 Container layout design for one game on orientation: tablet - portrait
 ![image](./docs/img/container-design-tablet-portrait-2026-12-24.png)
 
 #### 1.2 Layouts
 
-- [ ] Tablet, portrait
+- [X] Tablet, portrait
 - [ ] Tablet, landscape
 - [ ] Phone, portrait
 
 #### 1.3 Navigation
 
-- [ ] Main page
-- [ ] Skeleton Settings page
+- [X] Main page
+- [ ] Settings page
 - [ ] Simple nav bar
-- [ ] Controlled scrolling on main page
-- [ ] Flesh out settings page
+- [X] Controlled snap-scrolling on main page
 
 ### 2. Liquid glass Implementation
 
 Library: [Backdrop](https://github.com/Kyant0/AndroidLiquidGlass)
 
 - [ ] Frosted glass on Game Title letters
-- [ ] Liquid glass nav bar
+- [ ] Frosted glass on nav bar
 - [ ] Liquid glass on Title using Custom Shaders
 
-### 3. Enrichment
+### 3. Polish
 
 - [ ] App icon
-- [ ] Read game data and copy from somewhere and render dynamically
-- [ ] Bonus: Audio Design
+- [ ] Fleshed out settings page with experimental feature flags
+- [ ] Scroll:
+    - [ ] Optimise dotted background rendering
+    - [ ] Small tweaks to scroll animation fluidity
+    - [ ] Game container entry/exit effects (enlarge, fade?)
+
+### 4. Bonuses
+
+- [ ] Loading indicator / splash screen
+- [ ] Audio Design
     - [ ] Background OST
-    - [ ] Audio simulation: Another page is like a being in a neighbouring room, muffled and reverb sound
+    - [ ] Audio simulation: Another page is like being in a neighbouring room, muffled and reverb sound
+- [ ] Dark theme makes dotted background dark grey
+
+---
 
 ## Project setup
 
@@ -72,7 +85,5 @@ options:
 Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
 
 - Android tests: `./gradlew :shared:testAndroidHostTest`
-
----
 
 Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
