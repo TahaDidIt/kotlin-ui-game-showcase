@@ -24,6 +24,12 @@ private const val GAME_ASPECT_RATIO = 4f / 5f
 private const val GAME_SHADOW_ELEVATION = 12
 private const val GAME_SHADOW_CORNER_RADIUS = 32
 
+/*
+ * Multiplier for how much the background dots scroll with the foreground distance scrolled
+ * 1f means they move 1:1, 0.5f means they move half as much
+ */
+private const val PARALLAX_SCROLL_MULTIPLIER = 0.5f
+
 @Composable
 fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
   val pagerState = rememberPagerState(pageCount = { games.size })
@@ -31,17 +37,26 @@ fun HomeScreen(games: List<Game>, modifier: Modifier = Modifier) {
   // Home-screen global wrapper
   Box(
       modifier =
-          modifier.dottedBackground(MaterialTheme.colorScheme.outlineVariant).safeDrawingPadding(),
+          modifier.dottedBackground(MaterialTheme.colorScheme.outlineVariant) {
+            // Calculate distance scrolled for background movement
+            (pagerState.currentPage + pagerState.currentPageOffsetFraction) *
+                pagerState.layoutInfo.pageSize *
+                PARALLAX_SCROLL_MULTIPLIER
+          },
   ) {
     VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-        GameSection(
-            game = games[page],
-            modifier =
-                Modifier.fillMaxSize()
-                    .padding(GAME_MARGIN.dp)
-                    .aspectRatio(GAME_ASPECT_RATIO)
-                    .shadow(GAME_SHADOW_ELEVATION.dp, RoundedCornerShape(GAME_SHADOW_CORNER_RADIUS.dp)),
-        )
+      GameSection(
+          game = games[page],
+          modifier =
+              Modifier.fillMaxSize()
+                  .safeDrawingPadding()
+                  .padding(GAME_MARGIN.dp)
+                  .aspectRatio(GAME_ASPECT_RATIO)
+                  .shadow(
+                      GAME_SHADOW_ELEVATION.dp,
+                      RoundedCornerShape(GAME_SHADOW_CORNER_RADIUS.dp),
+                  ),
+      )
     }
   }
 }

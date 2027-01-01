@@ -14,11 +14,14 @@ import com.example.kotlin_ui_game_showcase_main.ui.previews.MiPad8Preview
 private val DOT_SPACING = 20
 private val DOT_RADIUS = 1.5
 
-fun Modifier.dottedBackground(color: Color): Modifier = drawBehind {
+/*
+ * Dotted background effect that moves the grid along with scrolling
+ */
+fun Modifier.dottedBackground(color: Color, scroll: () -> Float = { 0f }): Modifier = drawBehind {
   val spacing = DOT_SPACING.dp.toPx()
   var x = spacing / 2
   while (x < size.width) {
-    var y = spacing / 2
+    var y = (spacing / 2 - scroll()).mod(spacing)
     while (y < size.height) {
       drawCircle(
           color,
